@@ -581,18 +581,18 @@ Ab1 Eb2 Ab2 C3 Eb3</textarea>
         <div class="slider-row"><label>SOUL</label><input type="range" min="0" max="1" step="0.01" value="0.8" oninput="state.cash.soul=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.80</span></div>
         <div class="slider-row"><label>SUB</label><input type="range" min="0" max="1" step="0.01" value="0.9" oninput="state.cash.sub=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.90</span></div>
         <div class="slider-row"><label>DRUMS</label><input type="range" min="0" max="1" step="0.01" value="0.85" oninput="state.cash.drums=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.85</span></div>
-        <div class="slider-row"><label>VINYL</label><input type="range" min="0" max="1" step="0.01" value="0.4" oninput="state.cash.vinyl=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.40</span></div>
+        <div class="slider-row"><label>VINYL</label><input type="range" min="0" max="1" step="0.01" value="0.4" oninput="state.cash.vinyl=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeCrackle()"><span class="slider-val">0.40</span></div>
         <div class="sep"></div>
         <div class="section-label">ERUPTION</div>
-        <div class="slider-row"><label>FUZZ</label><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="state.eruption.fuzz=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.50</span></div>
-        <div class="slider-row"><label>HP FLOOR</label><input type="range" min="120" max="400" step="1" value="120" oninput="state.eruption.hpFloor=+this.value;this.nextElementSibling.textContent=this.value+'Hz'"><span class="slider-val">120Hz</span></div>
+        <div class="slider-row"><label>FUZZ</label><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="state.eruption.fuzz=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeEruptionParams()"><span class="slider-val">0.50</span></div>
+        <div class="slider-row"><label>HP FLOOR</label><input type="range" min="120" max="400" step="1" value="120" oninput="state.eruption.hpFloor=+this.value;this.nextElementSibling.textContent=this.value+'Hz';updateVibeEruptionParams()"><span class="slider-val">120Hz</span></div>
         <div class="slider-row"><label>DURATION</label><input type="range" min="1" max="8" step="0.5" value="2" oninput="state.eruption.duration=+this.value;this.nextElementSibling.textContent=this.value+'s'"><span class="slider-val">2s</span></div>
         <div class="sep"></div>
         <div class="section-label">LO-FI</div>
-        <div class="slider-row"><label>CRACKLE</label><input type="range" min="0" max="1" step="0.01" value="0.2" oninput="state.lofi.crackle=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.20</span></div>
-        <div class="slider-row"><label>HISS</label><input type="range" min="0" max="1" step="0.01" value="0.1" oninput="state.lofi.hiss=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.10</span></div>
-        <div class="slider-row"><label>WOW/FLUTTER</label><input type="range" min="0" max="1" step="0.01" value="0.15" oninput="state.lofi.wow=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.15</span></div>
-        <div class="slider-row"><label>WARMTH</label><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="state.lofi.warmth=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4)"><span class="slider-val">0.50</span></div>
+        <div class="slider-row"><label>CRACKLE</label><input type="range" min="0" max="1" step="0.01" value="0.2" oninput="state.lofi.crackle=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeCrackle()"><span class="slider-val">0.20</span></div>
+        <div class="slider-row"><label>HISS</label><input type="range" min="0" max="1" step="0.01" value="0.1" oninput="state.lofi.hiss=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeHiss()"><span class="slider-val">0.10</span></div>
+        <div class="slider-row"><label>WOW/FLUTTER</label><input type="range" min="0" max="1" step="0.01" value="0.15" oninput="state.lofi.wow=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeWow()"><span class="slider-val">0.15</span></div>
+        <div class="slider-row"><label>WARMTH</label><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="state.lofi.warmth=+this.value;this.nextElementSibling.textContent=this.value.slice(0,4);updateVibeWarmth()"><span class="slider-val">0.50</span></div>
       </div>
       <div class="sep"></div>
       <div class="section-label">MASTER</div>
@@ -837,7 +837,8 @@ const state = {
   vizMode:'spectrum',refineAudioBuffer:null,correctedSamples:null,samples:[],
   aiMusicMode:false,
   aiMusicProvider:'elevenlabs',
-  irCache:null,irSr:null
+  irCache:null,irSr:null,
+  vibeFx:null,eruptionTimer:null
 };
 
 // ── API KEY ────────────────────────────────────────────────────────────────────
@@ -1097,52 +1098,6 @@ async function aiGenerateNotation() {
   }
 }
 
-// ── CONVOLUTION REVERB ─────────────────────────────────────────────────────────
-async function applyConvolutionReverb(samples, sr, mix = 0.25) {
-  const irLen = Math.floor(2.4 * sr);
-
-  if (!state.irCache || state.irSr !== sr) {
-    state.irSr = sr;
-    state.irCache = new Float32Array(irLen);
-    const predelay = Math.floor(0.015 * sr);
-    let seed = 0x9e3779b9;
-    const rand = () => {
-      seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
-      return ((seed >>> 0) / 0xffffffff) * 2 - 1;
-    };
-    for (let i = predelay; i < irLen; i++) {
-      const t = (i - predelay) / sr;
-      state.irCache[i] = rand() * Math.exp(-3.5 * t);
-    }
-  }
-
-  const offCtx = new OfflineAudioContext(1, samples.length + irLen, sr);
-  const irBuf = offCtx.createBuffer(1, irLen, sr);
-  irBuf.copyToChannel(state.irCache, 0);
-
-  const srcBuf = offCtx.createBuffer(1, samples.length, sr);
-  srcBuf.copyToChannel(samples, 0);
-
-  const src = offCtx.createBufferSource();
-  src.buffer = srcBuf;
-  const conv = offCtx.createConvolver();
-  conv.buffer = irBuf;
-  const dryGain = offCtx.createGain();
-  const wetGain = offCtx.createGain();
-  dryGain.gain.value = 1;
-  wetGain.gain.value = mix;
-
-  src.connect(dryGain);
-  src.connect(conv);
-  conv.connect(wetGain);
-  dryGain.connect(offCtx.destination);
-  wetGain.connect(offCtx.destination);
-
-  src.start();
-  const rendered = await offCtx.startRendering();
-  return rendered.getChannelData(0).slice(0, samples.length);
-}
-
 // ── AI MUSIC GENERATION ────────────────────────────────────────────────────────
 async function aiMusicGenerate(musicKey, prompt, durationSeconds) {
   const res = await fetch('https://api.elevenlabs.io/v1/music/generations', {
@@ -1261,8 +1216,10 @@ async function runAiMusicBuild(musicKey, stabilityKey) {
   const eq = applyEQChain(samples, FINGERPRINT_EQ, sr);
   setProgress(72);
 
-  compileLog('APPLYING ROOM REVERB...', 'ok');
-  const revd = await applyConvolutionReverb(eq, sr, 0.22);
+  // Warmth/reverb/lo-fi/eruption are applied live during playback (see VIBE FX
+  // section) and re-applied at export time from current slider values, so they
+  // stay real-time-adjustable instead of baked in here.
+  const revd = eq;
   setProgress(82);
 
   compileLog('NORMALIZING...', 'ok');
@@ -1303,8 +1260,193 @@ function ensureAudioCtx() {
     state.analyserNode.fftSize = 2048;
     state.analyserNode.smoothingTimeConstant = 0.8;
     state.analyserNode.connect(state.audioCtx.destination);
+    state.vibeFx = null;
+    ensureVibeFxChain();
   }
   if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+}
+
+// ── VIBE FX (real-time co-production) ──────────────────────────────────────────
+// A persistent Web Audio graph that sits between the playing buffer and the
+// speakers. Unlike the offline synthesis in runCompile/runAiMusicBuild, every
+// node here is a live AudioNode whose params can be updated mid-playback, so
+// dragging WARMTH/FUZZ/HISS/etc. while a track plays changes the sound
+// immediately — no rebuild needed. renderVibeFxOffline() re-runs the same
+// graph through an OfflineAudioContext at export time so downloads match
+// whatever you just heard.
+
+function makeDistortionCurve(fuzz) {
+  const n = 1024, k = fuzz * 10, curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const x = i*2/n - 1; curve[i] = Math.tanh(x*(1+k)); }
+  return curve;
+}
+
+function buildImpulseBuffer(ctx, sr) {
+  const irLen = Math.floor(2.4 * sr);
+  if (!state.irCache || state.irSr !== sr) {
+    state.irSr = sr;
+    state.irCache = new Float32Array(irLen);
+    const predelay = Math.floor(0.015 * sr);
+    let seed = 0x9e3779b9;
+    const rand = () => { seed ^= seed<<13; seed ^= seed>>17; seed ^= seed<<5; return ((seed>>>0)/0xffffffff)*2-1; };
+    for (let i = predelay; i < irLen; i++) { const t = (i-predelay)/sr; state.irCache[i] = rand()*Math.exp(-3.5*t); }
+  }
+  const buf = ctx.createBuffer(1, state.irCache.length, sr);
+  buf.copyToChannel(state.irCache, 0);
+  return buf;
+}
+
+function buildNoiseBuffer(ctx, sr, seconds) {
+  const len = Math.floor(sr*seconds), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random()*2-1;
+  return buf;
+}
+
+// Fixed pop density; only amplitude tracks the CRACKLE slider live (density
+// would need buffer regeneration per tweak, which defeats "real-time").
+function buildCrackleBuffer(ctx, sr, seconds) {
+  const len = Math.floor(sr*seconds), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() < 0.0012 ? (Math.random()*2-1) : 0;
+  return buf;
+}
+
+function vibeFxOpts() {
+  return {
+    warmth: state.lofi.warmth, hpFloor: state.eruption.hpFloor, fuzz: state.eruption.fuzz,
+    eruptionOn: state.eruptionGate, reverbMix: Math.min(0.12 + state.lofi.warmth*0.18, 0.30),
+    hiss: state.lofi.hiss, crackle: state.lofi.crackle, vinyl: state.cash.vinyl, wow: state.lofi.wow
+  };
+}
+
+// Builds the node graph. Works for both a live AudioContext (persistent,
+// long-running) and an OfflineAudioContext (one-shot render at export).
+function buildVibeFxGraph(ctx, sr, opts, noiseSeconds=4) {
+  const chainInput = ctx.createGain();
+  const wowTremoloGain = ctx.createGain(); wowTremoloGain.gain.value = 1;
+  const wowDepth = ctx.createGain(); wowDepth.gain.value = opts.wow*0.003;
+  const wowOsc = ctx.createOscillator(); wowOsc.type = 'sine'; wowOsc.frequency.value = 0.7;
+  wowOsc.connect(wowDepth); wowDepth.connect(wowTremoloGain.gain);
+
+  const warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.Q.value = 0.707;
+  warmth.frequency.value = 4000*(1-opts.warmth*0.5);
+
+  const eruptionHP = ctx.createBiquadFilter(); eruptionHP.type = 'highpass'; eruptionHP.Q.value = 0.707;
+  eruptionHP.frequency.value = Math.max(opts.hpFloor, 120);
+  const eruptionShaper = ctx.createWaveShaper(); eruptionShaper.curve = makeDistortionCurve(opts.fuzz); eruptionShaper.oversample = '2x';
+  const eruptionWet = ctx.createGain(); eruptionWet.gain.value = opts.eruptionOn ? opts.fuzz*0.30 : 0;
+
+  const reverbConv = ctx.createConvolver(); reverbConv.buffer = buildImpulseBuffer(ctx, sr);
+  const reverbWet = ctx.createGain(); reverbWet.gain.value = opts.reverbMix;
+
+  const hissSrc = ctx.createBufferSource(); hissSrc.buffer = buildNoiseBuffer(ctx, sr, noiseSeconds); hissSrc.loop = true;
+  const hissGain = ctx.createGain(); hissGain.gain.value = opts.hiss*0.03;
+
+  const crackleSrc = ctx.createBufferSource(); crackleSrc.buffer = buildCrackleBuffer(ctx, sr, noiseSeconds); crackleSrc.loop = true;
+  const crackleGain = ctx.createGain(); crackleGain.gain.value = opts.crackle*opts.vinyl*0.28;
+
+  const output = ctx.createGain();
+
+  chainInput.connect(wowTremoloGain);
+  wowTremoloGain.connect(warmth);
+  warmth.connect(output);
+  warmth.connect(eruptionHP); eruptionHP.connect(eruptionShaper); eruptionShaper.connect(eruptionWet); eruptionWet.connect(output);
+  warmth.connect(reverbConv); reverbConv.connect(reverbWet); reverbWet.connect(output);
+  hissSrc.connect(hissGain); hissGain.connect(output);
+  crackleSrc.connect(crackleGain); crackleGain.connect(output);
+
+  return { chainInput, output, warmth, eruptionHP, eruptionShaper, eruptionWet, reverbWet, hissGain, hissSrc, crackleGain, crackleSrc, wowOsc, wowDepth };
+}
+
+function ensureVibeFxChain() {
+  if (state.vibeFx) return;
+  const ctx = state.audioCtx, sr = ctx.sampleRate;
+  const graph = buildVibeFxGraph(ctx, sr, vibeFxOpts(), 4);
+  graph.output.connect(state.analyserNode);
+  graph.hissGain.gain.value = 0;    // muted until transportPlay ramps them in
+  graph.crackleGain.gain.value = 0;
+  graph.wowOsc.start(); graph.hissSrc.start(); graph.crackleSrc.start();
+  state.vibeFx = graph;
+}
+
+function rampVibeFxNoise(on) {
+  if (!state.vibeFx) return;
+  const now = state.audioCtx.currentTime;
+  state.vibeFx.hissGain.gain.setTargetAtTime(on ? state.lofi.hiss*0.03 : 0, now, 0.05);
+  state.vibeFx.crackleGain.gain.setTargetAtTime(on ? state.lofi.crackle*state.cash.vinyl*0.28 : 0, now, 0.05);
+}
+
+function updateVibeWarmth() {
+  if (!state.vibeFx) return;
+  const now = state.audioCtx.currentTime;
+  state.vibeFx.warmth.frequency.setTargetAtTime(4000*(1-state.lofi.warmth*0.5), now, 0.01);
+  state.vibeFx.reverbWet.gain.setTargetAtTime(Math.min(0.12+state.lofi.warmth*0.18,0.30), now, 0.05);
+}
+
+function updateVibeEruptionParams() {
+  if (!state.vibeFx) return;
+  const now = state.audioCtx.currentTime;
+  state.vibeFx.eruptionHP.frequency.setTargetAtTime(Math.max(state.eruption.hpFloor,120), now, 0.01);
+  state.vibeFx.eruptionShaper.curve = makeDistortionCurve(state.eruption.fuzz);
+  if (state.eruptionGate) state.vibeFx.eruptionWet.gain.setTargetAtTime(state.eruption.fuzz*0.30, now, 0.02);
+}
+
+function updateVibeWow() {
+  if (!state.vibeFx) return;
+  state.vibeFx.wowDepth.gain.setTargetAtTime(state.lofi.wow*0.003, state.audioCtx.currentTime, 0.05);
+}
+
+function updateVibeHiss() {
+  if (!state.vibeFx || !state.isPlaying) return;
+  state.vibeFx.hissGain.gain.setTargetAtTime(state.lofi.hiss*0.03, state.audioCtx.currentTime, 0.05);
+}
+
+function updateVibeCrackle() {
+  if (!state.vibeFx || !state.isPlaying) return;
+  state.vibeFx.crackleGain.gain.setTargetAtTime(state.lofi.crackle*state.cash.vinyl*0.28, state.audioCtx.currentTime, 0.05);
+}
+
+// Toggling ERUPTION DETONATE live-ramps the wet gain in, holds it for
+// state.eruption.duration seconds, then auto-releases — a triggerable burst
+// rather than a fixed position baked into the start of the track.
+function triggerLiveEruption() {
+  if (!state.vibeFx) return;
+  const wet = state.vibeFx.eruptionWet, ctx = state.audioCtx;
+  clearTimeout(state.eruptionTimer);
+  const now = ctx.currentTime;
+  wet.gain.cancelScheduledValues(now);
+  wet.gain.setValueAtTime(wet.gain.value, now);
+  if (state.eruptionGate) {
+    wet.gain.linearRampToValueAtTime(state.eruption.fuzz*0.30, now+0.03);
+    state.eruptionTimer = setTimeout(() => {
+      if (!state.vibeFx) return;
+      const t2 = state.audioCtx.currentTime;
+      state.vibeFx.eruptionWet.gain.cancelScheduledValues(t2);
+      state.vibeFx.eruptionWet.gain.setValueAtTime(state.vibeFx.eruptionWet.gain.value, t2);
+      state.vibeFx.eruptionWet.gain.linearRampToValueAtTime(0, t2+0.05);
+      state.eruptionGate = false;
+      const btn = document.getElementById('eruption-btn');
+      btn.classList.remove('active'); btn.textContent = 'ERUPTION DETONATE';
+    }, state.eruption.duration*1000);
+  } else {
+    wet.gain.linearRampToValueAtTime(0, now+0.05);
+  }
+}
+
+// Re-runs the vibe FX graph offline with current slider values so exported
+// files match what you hear live, instead of the un-vibed core mix.
+async function renderVibeFxOffline(buffer) {
+  const sr = buffer.sampleRate;
+  const tailSamples = Math.floor(2.4*sr);
+  const offCtx = new OfflineAudioContext(1, buffer.length+tailSamples, sr);
+  const src = offCtx.createBufferSource();
+  src.buffer = buffer;
+  const graph = buildVibeFxGraph(offCtx, sr, vibeFxOpts(), buffer.duration+2.4);
+  src.connect(graph.chainInput);
+  graph.output.connect(offCtx.destination);
+  src.start();
+  graph.wowOsc.start(); graph.hissSrc.start(); graph.crackleSrc.start();
+  const rendered = await offCtx.startRendering();
+  return rendered.getChannelData(0).slice(0, buffer.length+tailSamples);
 }
 
 // ── SYNTHESIS ─────────────────────────────────────────────────────────────────
@@ -1508,7 +1650,7 @@ async function runCompile() {
   const totalBeats = bars*4, totalDur = totalBeats*spb;
   const totalSamples = Math.floor(sr*totalDur);
   const master = new Float32Array(totalSamples);
-  const cashGain = 0.70, eruptionGainMax = 0.30;
+  const cashGain = 0.70;
 
   compileLog('INITIALIZING COMPILE ENGINE...', 'info');
   compileLog('BPM: '+bpm+' | BARS: '+bars+' | SR: '+sr+(apiKey?' | AI MODE':''), '');
@@ -1572,51 +1714,18 @@ async function runCompile() {
   }
   setProgress(55);
 
-  // 4. Lo-fi
-  compileLog('APPLYING LO-FI PROCESSING...', 'ok');
-  const vg = state.cash.vinyl*cashGain*0.05;
-  for (let i = 0; i < totalSamples; i++) {
-    const t = i/sr;
-    if (state.lofi.crackle>0&&Math.random()<state.lofi.crackle*0.001) master[i]+=(Math.random()*2-1)*state.lofi.crackle*vg*8;
-    if (state.lofi.hiss>0) master[i]+=(Math.random()*2-1)*state.lofi.hiss*0.03;
-    if (state.lofi.wow>0) master[i]*=1+Math.sin(2*Math.PI*0.7*t)*state.lofi.wow*0.003;
-  }
-  setProgress(65);
-
-  // 5. Warmth
-  if (state.lofi.warmth>0) {
-    compileLog('APPLYING WARMTH EQ...', 'ok');
-    const lp = makeBiquadCoeffs('lowpass', 4000*(1-state.lofi.warmth*0.5), 0, 0.707, sr);
-    const w = applyBiquad(master, lp);
-    for (let i=0;i<master.length;i++) master[i]=w[i];
-  }
-
-  // 6. Fingerprint EQ
+  // 4. Fingerprint EQ (fixed identity tonal shaping — always applied)
   compileLog('APPLYING FINGERPRINT EQ CHAIN...', 'ok');
   const eq = applyEQChain(master, FINGERPRINT_EQ, sr);
   for (let i=0;i<master.length;i++) master[i]=eq[i];
   setProgress(72);
 
-  // 6.5 Room reverb
-  compileLog('APPLYING ROOM REVERB...', 'ok');
-  const revMix = Math.min(0.12 + state.lofi.warmth * 0.18, 0.30);
-  const revArr = await applyConvolutionReverb(master, sr, revMix);
-  for (let i=0;i<master.length;i++) master[i]=revArr[i];
-  setProgress(80);
+  // Warmth/reverb/lo-fi/eruption (the CASH-adjacent "vibe mix" controls) are
+  // applied live during playback (see VIBE FX section) and re-applied at
+  // export time from current slider values, so they stay real-time-adjustable
+  // instead of being baked into this render.
 
-  // 7. Eruption
-  if (state.eruptionGate) {
-    compileLog('ERUPTION GATE ACTIVE — DISTORTION LAYER...', 'warn');
-    const hp = makeBiquadCoeffs('highpass', Math.max(state.eruption.hpFloor,120), 0, 0.707, sr);
-    const hpf = applyBiquad(master, hp);
-    const eSamples = Math.floor(sr*state.eruption.duration);
-    const fuzz = state.eruption.fuzz;
-    for (let i=0;i<Math.min(eSamples,totalSamples);i++) {
-      master[i] += Math.tanh(hpf[i]*(1+fuzz*10))*fuzz*eruptionGainMax;
-    }
-  }
-
-  // 8. Normalize to consistent preview level — EXPORT handles final LUFS
+  // 5. Normalize to consistent preview level — EXPORT handles final LUFS
   compileLog('NORMALIZING...', 'ok');
   let msq = 0;
   for (let i=0;i<master.length;i++) msq += master[i]*master[i];
@@ -1702,17 +1811,19 @@ function transportPlay() {
   state.isPlaying = true;
   const src = state.audioCtx.createBufferSource();
   src.buffer = state.masterBuffer;
-  src.connect(state.analyserNode);
+  src.connect(state.vibeFx.chainInput);
   src.start();
-  src.onended = () => { state.isPlaying=false; document.getElementById('btn-play').classList.remove('active'); };
+  src.onended = () => { state.isPlaying=false; document.getElementById('btn-play').classList.remove('active'); rampVibeFxNoise(false); };
   state.currentSource = src;
   document.getElementById('btn-play').classList.add('active');
+  rampVibeFxNoise(true);
   startRaf();
   startDriftInterval();
 }
 
 function transportStop() {
   if (state.currentSource) { try{state.currentSource.stop();}catch(e){} state.currentSource=null; }
+  rampVibeFxNoise(false);
   state.isPlaying = false;
   document.getElementById('btn-play').classList.remove('active');
   stopDriftInterval();
@@ -1760,6 +1871,7 @@ function toggleEruption() {
   const btn = document.getElementById('eruption-btn');
   btn.classList.toggle('active', state.eruptionGate);
   btn.textContent = state.eruptionGate ? 'ERUPTION ACTIVE' : 'ERUPTION DETONATE';
+  triggerLiveEruption();
 }
 
 // ── VIZ ───────────────────────────────────────────────────────────────────────
@@ -2093,7 +2205,8 @@ async function renderAndDownload() {
   document.getElementById('export-progress').style.width='0%';
   exportLog('STARTING RENDER...','info');
   exportLog('TARGET: '+cfg.label+' | '+cfg.sr+'Hz | '+cfg.bits+'-BIT','');
-  const samples=state.masterBuffer.getChannelData(0), srcSr=state.masterBuffer.sampleRate;
+  exportLog('APPLYING VIBE FX (WARMTH/REVERB/LO-FI/ERUPTION)...','');
+  const samples=await renderVibeFxOffline(state.masterBuffer), srcSr=state.masterBuffer.sampleRate;
   const spb=60/state.bpm, outDur=state.exportBars*4*spb;
   const outSamples=Math.floor(outDur*cfg.sr);
   document.getElementById('export-progress').style.width='20%';
